@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Вход участника{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Регистрация участника</h1>
+  <p class="muted">Тест содержит 84 вопроса в 12 блоках. Ответы: только «Да» или «Нет».</p>
+  <form method="post" action="{{ url_for('register') }}">
+    <label for="full_name">Фамилия, имя, отчество полностью</label>
+    <input type="text" id="full_name" name="full_name" required autocomplete="name" placeholder="Иванов Иван Иванович">
+    <button type="submit" class="btn btn-primary">Начать тестирование</button>
+  </form>
+</div>
+{% endblock %}

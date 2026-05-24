@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Результаты{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Результаты тестирования</h1>
+  <p><strong>{{ full_name }}</strong></p>
+  <h3>Баллы по блокам</h3>
+  <ul class="scores">
+    {% for i in range(1, 13) %}
+    <li>Блок {{ i }}: {{ data['block' ~ i|string] }}</li>
+    {% endfor %}
+  </ul>
+  <p class="total">Общая сумма: <strong>{{ data.total }}</strong> баллов</p>
+  <p class="verdict">{{ data.participant_message }}</p>
+  <a href="{{ url_for('index') }}" class="btn btn-secondary">На главную</a>
+</div>
+{% endblock %}

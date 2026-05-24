@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Вопрос {{ n }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="meta">
+    <span class="badge">Вопрос {{ n }} из {{ total }}</span>
+    <div class="progress"><div class="progress-bar" style="width: {{ progress }}%"></div></div>
+    <p class="muted">Блок {{ q.block }}: {{ block_title }}</p>
+  </div>
+  <h2 class="question-text">{{ q.text }}</h2>
+  <form method="post" class="answers">
+    <button type="submit" name="answer" value="yes" class="btn btn-yes">Да</button>
+    <button type="submit" name="answer" value="no" class="btn btn-no">Нет</button>
+  </form>
+  {% if n > 1 %}
+  <p class="back-link"><a href="{{ url_for('question', n=n-1) }}">← Предыдущий вопрос</a></p>
+  {% endif %}
+</div>
+{% endblock %}

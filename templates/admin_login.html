@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Вход администратора{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Панель администратора</h1>
+  <form method="post">
+    <label for="password">Пароль</label>
+    <input type="password" id="password" name="password" required autofocus>
+    <button type="submit" class="btn btn-primary">Войти</button>
+  </form>
+</div>
+{% endblock %}

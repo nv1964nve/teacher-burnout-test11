@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Администратор{% endblock %}
+{% block header_extra %}
+<a href="{{ url_for('admin_logout') }}" class="link-admin">Выйти</a>
+{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="toolbar">
+    <h1>Результаты тестирования</h1>
+    <a href="{{ url_for('admin_export') }}" class="btn btn-primary">Экспорт в Excel</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          {% for key, title in columns %}
+          <th>{{ title }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for key, _ in columns %}
+          <td>{{ row[key] if row[key] or key != 'general_index' else '—' }}</td>
+          {% endfor %}
+        </tr>
+        {% else %}
+        <tr><td colspan="{{ columns|length }}">Записей пока нет</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

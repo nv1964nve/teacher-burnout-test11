@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Завершение теста{% endblock %}
+{% block content %}
+<div class="card center">
+  <h1>Завершить тест?</h1>
+  <p>Вы ответили на все {{ total }} вопросов.</p>
+  <form method="post" action="{{ url_for('finish') }}" class="confirm-actions">
+    <input type="hidden" name="confirm" value="yes">
+    <button type="submit" class="btn btn-primary">Да</button>
+    <a href="{{ url_for('question', n=total) }}" class="btn btn-secondary">Нет</a>
+  </form>
+</div>
+{% endblock %}
